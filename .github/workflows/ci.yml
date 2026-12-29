@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    name: Pure-Stdlib Tests (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.9", "3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Editable install (zero runtime dependencies)
+        run: python -m pip install --no-deps -e .
+      - name: Run zero-dependency unittest suite
+        run: python -m unittest discover -s tests -v
+      - name: Smoke-test all 5 offline demo commands
+        run: |
+          npu-truth --help >/dev/null
+          npu-truth --no-color prof --demo
+          npu-truth --no-color plan --demo hy41 --shm-mib 64
+          npu-truth --no-color serve-audit --demo
+          npu-truth --no-color gauntlet --demo
+          set +e
+          npu-truth --no-color env --demo
+          rc_env=$?
+          npu-truth --no-color plan --demo dsv41_oom
+          rc_oom=$?
+          set -e
+          test "$rc_env" -eq 1
+          test "$rc_oom" -eq 1
+
+  lint:
+    name: Ruff Lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install ruff
+        run: python -m pip install ruff
+      - name: Check style & imports
+        run: ruff check --select E,F,W,I src tests

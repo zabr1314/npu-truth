@@ -138,3 +138,11 @@ Stuck deploying a model on Ascend, MetaX, or ROCm? Open an Issue with your `conf
 ## License
 
 [Apache-2.0](LICENSE)
+---
+
+## Related Open-Source Weights & Hardware Benchmarks
+
+- **Hugging Face Ascend W8A8 Collection**: [Single-Card Ascend 910B/910C Drop-In W8A8](https://huggingface.co/collections/zabr/single-card-ascend-910b-910c-drop-in-w8a8-6b37770ad617dd42fee292dd) (`Qwen3.5-9B`, `Qwen3.8-27B`, `Matrix-Game-4.0`, `SenseNova-Loop-9B`)
+- **Open Benchmark Dataset (MIT)**: [zabr/PolarNPU-Ascend-910C-Benchmarks](https://huggingface.co/datasets/zabr/PolarNPU-Ascend-910C-Benchmarks)
+- **ModelScope (China Mirror)**: [modelscope.cn/profile/zabr1314](https://modelscope.cn/profile/zabr1314)
+- **Technical Exchange**: [X (`@Gprofessor516`)](https://x.com/Gprofessor516) · `yulin@yuyuanaigc.com`
